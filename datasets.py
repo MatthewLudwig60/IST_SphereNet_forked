@@ -15,7 +15,7 @@ from torch_geometric.data import InMemoryDataset
 
 
 class Geoms(InMemoryDataset):
-    def __init__(self, root='geometries/', transform=None, pre_transform=None, pre_filter=None):
+    def __init__(self, root='.', transform=None, pre_transform=None, pre_filter=None):
 
         self.folder = os.path.join(root, 'data')
         super(Geoms, self).__init__(self.folder, transform, pre_transform, pre_filter)
@@ -73,7 +73,7 @@ class Geoms(InMemoryDataset):
         split_dict = {'train':train_idx, 'valid':val_idx, 'test':test_idx}
         return split_dict
 
-    def load_idx_split_from_yaml(self, yaml_file, valid_split, seed):
+    def load_idx_split_from_yaml(self, yaml_file, valid_split, seed, target_mol_type=None):
         with open(yaml_file, 'r') as f:
             split_dict = yaml.load(f, Loader=yaml.Loader)
 
@@ -85,6 +85,8 @@ class Geoms(InMemoryDataset):
         train_mols, test_mols = [], []
         for i, mol in enumerate(self._data.mol):
             parent = mol.split('_')[0]
+            if target_mol_type != None and parent_mol_type[parent] != target_mol_type: #selecting for D-A or MR
+                continue
             if mol in split_dict['All Molecules Testing'][parent_mol_type[parent]][parent]:
                 test_mols.append(i)
             else:
@@ -105,8 +107,10 @@ if __name__ == '__main__':
         split_idx = torch.load("splits.pt")
     except:
         print('except')
-        # split_idx = dataset.random_idx_split(len(dataset._data.y), train_size=41400, valid_size=13800, seed=42)
-        split_idx = dataset.load_idx_split_from_yaml('molecule_list.yaml', valid_split=0.2, seed=42)
-        torch.save(split_idx, "splits.pt")
+        target_mol_type = 'D-A'
+        split_idx = dataset.load_idx_split_from_yaml('molecule_list.yaml', valid_split=0.2, 
+                                                     seed=42, target_mol_type=target_mol_type)
+        outname = f"splits_{target_mol_type}.pt" if target_mol_type != None else "splits.pt"
+        torch.save(split_idx, outname)
 
     train_dataset, valid_dataset, test_dataset = dataset[split_idx['train']], dataset[split_idx['valid']], dataset[split_idx['test']]
