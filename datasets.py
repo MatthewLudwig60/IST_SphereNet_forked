@@ -107,7 +107,7 @@ if __name__ == '__main__':
         split_idx = torch.load("splits.pt")
     except:
         print('except')
-        target_mol_type = 'D-A'
+        target_mol_type = 'MR'
         split_idx = dataset.load_idx_split_from_yaml('molecule_list.yaml', valid_split=0.2, 
                                                      seed=42, target_mol_type=target_mol_type)
         outname = f"splits_{target_mol_type}.pt" if target_mol_type != None else "splits.pt"

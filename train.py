@@ -12,7 +12,9 @@ from dig.threedgraph.method import run
 if __name__ == '__main__':
 
     dataset = Geoms()
-    split_idx = torch.load("splits.pt")
+    target_mol_type = 'MR'
+    split_name = f"splits_{target_mol_type}.pt" if target_mol_type != None else "splits.pt"
+    split_idx = torch.load(split_name)
     train_dataset, valid_dataset, test_dataset = dataset[split_idx['train']], dataset[split_idx['valid']], dataset[split_idx['test']]
 
     # Define model, loss, and evaluation
