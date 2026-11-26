@@ -29,8 +29,9 @@ def get_geom(fname, remove_hydrogens=True):
 
 if __name__ == '__main__':
 
-    geom_dir = "/Users/hx24112/Documents/Bristol/PhD/Coding/tadf-htvs3-forked"
-    df = pd.read_csv(os.path.join(os.getcwd(), "all_tddft_df.tsv"), sep="\t")
+    geom_dir = "/user/work/hx24112/tadf-htvs3-forked"
+    root_dir = "/user/work/hx24112/IST_SphereNet_forked"
+    df = pd.read_csv(os.path.join(root_dir, "all_tddft_df.tsv"), sep="\t")
     files = [os.path.join(geom_dir, filename) for filename in df["Filename"]]
     geom_data = [get_geom(f) for f in files]
     Z, R = zip(*geom_data)

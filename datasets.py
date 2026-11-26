@@ -105,7 +105,7 @@ if __name__ == '__main__':
         split_idx = torch.load("splits.pt")
     except:
         print('except')
-        # split_idx = dataset.get_idx_split(len(dataset._data.y), train_size=41400, valid_size=13800, seed=42)
+        # split_idx = dataset.random_idx_split(len(dataset._data.y), train_size=41400, valid_size=13800, seed=42)
         split_idx = dataset.load_idx_split_from_yaml('molecule_list.yaml', valid_split=0.2, seed=42)
         torch.save(split_idx, "splits.pt")
 
